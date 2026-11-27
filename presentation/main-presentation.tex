@@ -1,0 +1,254 @@
+% =====================================================================
+%  Sensing-Derived Secret Keys for ISAC
+%  Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex
+% =====================================================================
+
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\hbadness=99999
+\vbadness=99999
+
+% ---------------------------------------------------------------------
+% Footline: the current section, one segment per frame of that section
+% with the frames reached so far filled, and the frame number. Each
+% \section writes the frame number it starts after to the .aux, so the
+% bar is correct from the second LaTeX pass on.
+\definecolor{secbarfill}{RGB}{128,0,0}
+\definecolor{secbarempty}{RGB}{215,205,205}
+\makeatletter
+\def\sec@start#1#2{\expandafter\gdef\csname secstart@#1\endcsname{#2}}
+\def\sec@last#1{\gdef\secstart@last{#1}}
+\AtBeginSection{\immediate\write\@auxout{%
+  \string\sec@start{\the\value{section}}{\the\value{framenumber}}}}
+\AtEndDocument{\immediate\write\@auxout{%
+  \string\sec@last{\the\value{framenumber}}}}
+\newcommand{\sectionbar}{%
+  \@tempcnta=\value{section}%
+  \ifnum\@tempcnta>0
+    \@ifundefined{secstart@\the\@tempcnta}{}{%
+      \edef\sb@start{\csname secstart@\the\@tempcnta\endcsname}%
+      \advance\@tempcnta by 1
+      \@ifundefined{secstart@\the\@tempcnta}%
+        {\@ifundefined{secstart@last}{\let\sb@end\sb@start}%
+                                      {\let\sb@end\secstart@last}}%
+        {\edef\sb@end{\csname secstart@\the\@tempcnta\endcsname}}%
+      \@tempcntb=\sb@end\relax \advance\@tempcntb by -\sb@start\relax
+      \edef\sb@total{\the\@tempcntb}%
+      \@tempcntb=\value{framenumber}\advance\@tempcntb by -\sb@start\relax
+      \edef\sb@here{\the\@tempcntb}%
+      \ifnum\sb@total>0 \ifnum\sb@here>0
+        \begin{tikzpicture}[baseline=-0.5ex]
+          \foreach \j in {1,...,\sb@total}{%
+            \ifnum\j>\sb@here\relax \def\sb@col{secbarempty}\else\def\sb@col{secbarfill}\fi
+            \fill[\sb@col] ({(\j-1)*0.22cm},0) circle (0.065cm);}
+        \end{tikzpicture}%
+      \fi\fi}%
+  \fi}
+\makeatother
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+    \rlap{\kern1em\usebeamerfont{page number in head/foot}\small%
+      \color{secbarfill}\insertsectionhead}%
+    \hfill\sectionbar\hfill
+    \llap{\usebeamercolor[fg]{page number in head/foot}%
+      \usebeamerfont{page number in head/foot}%
+      \insertframenumber\,/\,\inserttotalframenumber\kern1em}}%
+  \vskip2pt}
+\setbeamertemplate{navigation symbols}{}
+\graphicspath{{../figures/}{figures/}}
+
+\setbeamertemplate{headline}{
+    \vskip0.08cm
+    \hbox to \paperwidth{
+        \hskip0.5cm
+        \IfFileExists{figures/koc.jpg}{\includegraphics[height=0.72cm]{koc.jpg}}{}
+        \hfill
+        \IfFileExists{figures/corelab.jpg}{\includegraphics[height=0.72cm]{corelab.jpg}}{}
+        \hskip0.5cm
+    }
+    \vskip0.04cm
+}
+\setbeamertemplate{bibliography item}[text]
+\setbeamerfont{block title}{size=\small}
+\setbeamerfont{block body}{size=\small}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
+
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\herm}{^{\mathsf{H}}}
+\newcommand{\conj}{^{*}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\CN}{\mathcal{CN}}
+\newcommand{\CRB}{\mathrm{CRB}}
+
+\title[Title]{Description of the work}
+
+\author[Author]{Author Name}
+\date{}
+\setbeamercolor{structure}{fg={rgb,255:red,128;green,0;blue,0}}
+
+% =====================================================================
+\begin{document}
+
+\begin{frame}[plain]\titlepage\end{frame}
+
+  \begin{frame}{Outline}
+    \footnotesize
+    \begin{columns}[T,onlytextwidth]
+      \column{0.48\textwidth}
+      \tableofcontents[hideallsubsections,sections={1-6}]
+      \column{0.48\textwidth}
+      \tableofcontents[hideallsubsections,sections={7-12}]
+    \end{columns}
+  \end{frame}
+
+  % =====================================================================
+  \section{Introduction}
+  % =====================================================================
+
+    \begin{frame}{1st slide}
+      \begin{itemize}
+        \item First item
+        \item Second item
+        \item Third item
+      \end{itemize}
+
+    \end{frame}
+
+  % =====================================================================
+  \section{Literature Review and Gap}
+  % =====================================================================
+
+    \begin{frame}{Literature}
+      \begin{itemize}
+        \item First literature item
+        \item Second literature item
+        \item Third literature item
+      \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Gap}
+      \begin{itemize}
+        \item First gap item
+        \item Second gap item
+        \item Third gap item
+      \end{itemize}
+    \end{frame}
+
+  % =====================================================================
+  \section{Proposal}
+  % =====================================================================
+
+    \begin{frame}{Proposed Key Generation Mechanism Using the Sensing Echo}
+      \begin{itemize}
+        \item First proposal item
+        \item Second proposal item
+        \item Third proposal item
+      \end{itemize}
+    \end{frame}
+
+    \begin{frame}{Contributions}
+      \begin{itemize}
+        \item First contribution item
+        \item Second contribution item
+        \item Third contribution item
+      \end{itemize}
+    \end{frame}
+
+  % =====================================================================
+  \section{Scenario}
+  % =====================================================================
+
+    \begin{frame}{Scenario}
+      Scenario model description goes here.
+    \end{frame}
+
+  % =====================================================================
+  \section{Simulation Results}
+  % =====================================================================
+
+    \begin{frame}[shrink=20]{Simulation parameters}
+      \vspace{-0.3em}
+        \scriptsize
+        \begin{table}
+          \begin{tabular}{@{}ll@{}}
+            \toprule
+            \textbf{Parameter} & \textbf{Value} \\
+            \midrule
+            Carrier $f_c$              & \SI{28}{\giga\hertz} \\
+            Bandwidth $B$              & \SI{100}{\mega\hertz} \\
+            Subcarriers $N$            & $256$, $\Delta f = \SI{391}{\kilo\hertz}$ \\
+            Symbols per CPI $Q$        & $64$ \\
+            Coherent gain $G_{\mathrm{mf}}$ & $QN = 16384$ \\
+            Range resolution $c/2B$    & \SI{1.5}{\metre} \\
+            Mobility                   & \SIrange{0}{300}{km/h} \\
+            Normalised Doppler         & $0$ to $0.020$ \\
+            Delay profile              & $0/10/20/30$ ns \\
+            Tap powers                 & $0/{-}4/{-}8/{-}12$ dB \\
+            Fading, payload chain      & Rayleigh, Jakes per tap \\
+            Fading, key chain          & Rician, $\kappa$ swept to \SI{30}{\decibel} \\
+            Pilot overhead $P/N$       & $21/256 = 8.2\,\%$ \\
+            Pilot amplitude $a_p$      & $\sqrt{N/P} = 3.49$ \\
+            Pilot energy fraction $\rho$ & $52.1\,\%$ \\
+            CFAR guard / training      & $2$ / $4$ cells, $P_{\mathrm{fa}} = 10^{-4}$ \\
+            Alice gains $G_t,G_r$      & \SI{30}{\deci\bel i} \\
+            Eve gain $G_e$             & \SIrange{0}{30}{\deci\bel i} \\
+            Target RCS $\sigma_T$      & \SI{0.05}{\metre\squared} \\
+            Self-interference $L_{si}$ & \SI{10}{\decibel} \\
+            \bottomrule
+          \end{tabular}
+        \end{table}
+    \end{frame}
+
+    \begin{frame}[shrink=8]{Result 1}
+      \begin{itemize}
+        \item First result item
+        \item Second result item
+        \item Third result item
+      \end{itemize}
+
+    \end{frame}
+
+  % =====================================================================
+  \section{Conclusions}
+  % =====================================================================
+
+    \begin{frame}{Conclusions}
+      \begin{itemize}
+        \item First conclusion item
+        \item Second conclusion item
+        \item Third conclusion item
+      \end{itemize}
+    \end{frame}
+
+    % =====================================================================
+    \begin{frame}[allowframebreaks]{References}
+      \tiny
+      \bibliographystyle{IEEEtran}
+      \bibliography{references}
+    \end{frame}
+
+  % =====================================================================
+  \section{Appendix}
+  % =====================================================================
+
+
+\end{document}
