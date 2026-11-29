@@ -12,3 +12,7 @@
 *.snm
 *.synctex.gz
 *.toc
+# build / runtime artefacts
+cpp/build/
+__pycache__/
+*.pyc

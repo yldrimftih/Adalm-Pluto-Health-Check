@@ -1,0 +1,5 @@
+numpy>=1.24
+pylibiio>=0.25        # Python bindings; also needs libiio itself (ADI libiio Windows installer)
+PyQt5>=5.15
+pyqtgraph>=0.13
+pyvisa>=1.13          # optional: only for VISA resource strings (raw SCPI sockets need nothing)

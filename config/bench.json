@@ -1,0 +1,86 @@
+{
+  "_comment": "Bench configuration shared by the Python and C++ Pluto health-check apps. Frequencies in Hz, levels in dBm, losses in dB (positive number = loss). Loss tables are [[freq_hz, loss_db], ...] and are linearly interpolated.",
+  "mode": "conducted",
+  "signal_generator": {
+    "enabled": true,
+    "profile": "rs_smbv100b",
+    "address": "192.168.1.100",
+    "port": 5025,
+    "max_freq_hz": 3.0e9,
+    "max_level_dbm": 10.0
+  },
+  "spectrum_analyzer": {
+    "enabled": false,
+    "profile": "generic",
+    "address": "192.168.1.101",
+    "port": 5025,
+    "max_freq_hz": 3.0e9,
+    "ref_level_dbm": 10.0,
+    "commands": {}
+  },
+  "losses_db": {
+    "gen_to_rx": [[100e6, 30.0], [6.0e9, 30.0]],
+    "tx_to_rx": [[100e6, 30.0], [6.0e9, 30.0]],
+    "tx_to_sa": [[100e6, 0.5], [6.0e9, 1.5]]
+  },
+  "safety": {
+    "max_rx_input_dbm": -10.0,
+    "max_tx_atten_into_rx_db": -10.0
+  },
+  "radio": {
+    "sample_rate_hz": 2.5e6,
+    "rf_bandwidth_hz": 2.0e6,
+    "fft_size": 16384,
+    "averages": 4,
+    "settle_s": 0.15
+  },
+  "pll": {
+    "points": 40
+  },
+  "stream": {
+    "rates_hz": [2.5e6, 4.0e6, 6.0e6],
+    "required_hz": 2.5e6,
+    "desired_hz": 4.0e6,
+    "duration_s": 3.0,
+    "block_samples": 65536
+  },
+  "rx_sweep": {
+    "freqs_hz": [100e6, 200e6, 350e6, 500e6, 750e6, 1000e6, 1250e6, 1500e6, 1750e6, 2000e6, 2250e6, 2500e6, 2750e6, 2990e6],
+    "tone_offset_hz": 300e3,
+    "level_at_rx_dbm": -50.0,
+    "gain_db": 30
+  },
+  "rx_gain_steps": {
+    "freq_hz": 1000e6,
+    "gains_db": [0, 10, 20, 30, 40, 50, 60, 70],
+    "reference_gain_db": 30,
+    "target_dbfs": -20.0
+  },
+  "rx_nf": {
+    "freqs_hz": [433e6, 915e6, 1575e6, 2450e6],
+    "gain_db": 70,
+    "level_at_rx_dbm": -95.0
+  },
+  "tx_loopback": {
+    "freqs_hz": [100e6, 350e6, 750e6, 1250e6, 1750e6, 2250e6, 2750e6, 3300e6, 3700e6, 4500e6, 5500e6, 5800e6],
+    "tone_offset_hz": 250e3,
+    "rx_offset_hz": 500e3,
+    "tx_atten_db": -10.0,
+    "rx_gain_db": 10,
+    "amplitude": 0.5
+  },
+  "tx_atten_steps": {
+    "freq_hz": 1000e6,
+    "attens_db": [-10, -15, -20, -25, -30, -35, -40],
+    "target_dbfs": -12.0
+  },
+  "tx_sa": {
+    "freqs_hz": [100e6, 350e6, 750e6, 1250e6, 1750e6, 2250e6, 2750e6, 2990e6],
+    "tone_offset_hz": 250e3,
+    "tx_atten_db": 0.0,
+    "amplitude": 0.5,
+    "span_hz": 20e3,
+    "rbw_hz": 1e3,
+    "harmonics": 3
+  }
+}
